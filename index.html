@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grandma Clara’s Guilt-Free Kitchen — 10-Minute Flourless Swaps &amp; Remedies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FAFAFA;
+      --tint: #EEF2E6;
+      --line: #E2E2E2;
+      --ink: #000000;
+      --muted: #3D3D3D;
+      --leaf: #3D6B39;
+      --leaf-dark: #2F542C;
+      --beet: #A1235A;
+      --on-beet: #FBEFF4;
+      --c3: #E6A332;
+      --red: #C62828;
+      --f-display: "Lora", Georgia, "Times New Roman", serif;
+      --f-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-body);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 1. Announcement Bar */
+    .announce {
+      background: var(--leaf);
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 16px;
+      letter-spacing: 0.01em;
+    }
+
+    /* 2. Header */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--f-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--f-display);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      border: 2px solid var(--leaf);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-solid {
+      background: var(--leaf);
+      color: #FAFAFA;
+    }
+    .btn-solid:hover { background: var(--leaf-dark); border-color: var(--leaf-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--leaf);
+    }
+    .btn-outline:hover { background: var(--tint); }
+
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .micro {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* 3. Hero */
+    .hero {
+      padding: 56px 0 68px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: var(--f-display);
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      color: var(--beet);
+      font-style: italic;
+    }
+    .hero-sub {
+      font-size: 19px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 18px 6px 6px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .author-pill img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+    }
+    .author-pill strong { color: var(--ink); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      margin-bottom: 28px;
+      gap: 12px;
+    }
+    .stats strong {
+      display: block;
+      font-family: var(--f-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .stats span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .star-gold { color: #F5B400; }
+
+    /* Hero Visual Composite */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+    }
+    .hero-circle {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: var(--tint);
+      z-index: 0;
+    }
+    .hero-clara {
+      position: relative;
+      z-index: 1;
+      width: 300px;
+      height: 410px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 22px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.14);
+      border: 4px solid #FFFFFF;
+      transform: translateX(-28px);
+    }
+    .hero-book {
+      position: absolute;
+      right: 6px;
+      bottom: 18px;
+      z-index: 2;
+      width: 195px;
+      border-radius: 4px 12px 12px 4px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.24), inset 6px 0 0 rgba(0, 0, 0, 0.16);
+      transform: rotate(5deg);
+      border: 2px solid #FFFFFF;
+    }
+
+    /* 4. Outcomes Section */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line);
+    }
+    .center-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 40px;
+    }
+    .center-head h2 {
+      font-family: var(--f-display);
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.12;
+    }
+    .outcomes {
+      max-width: 680px;
+      margin: 0 auto;
+      list-style: none;
+    }
+    .outcomes li {
+      position: relative;
+      padding: 18px 0 18px 34px;
+      border-bottom: 1px solid var(--line);
+    }
+    .outcomes li:last-child { border-bottom: none; }
+    .outcomes li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 20px;
+      color: var(--leaf);
+      font-size: 16px;
+    }
+    .outcomes h3 {
+      font-family: var(--f-display);
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .outcomes p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* 5. Testimonials Band */
+    .band {
+      background: var(--tint);
+      padding: 76px 0;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .t-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .t-stars {
+      color: var(--c3);
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .t-card h3 {
+      font-family: var(--f-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .t-card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .t-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--f-display);
+      font-weight: 700;
+      color: #FFFFFF;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .t-meta strong { display: block; font-size: 14px; }
+    .t-meta span { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .mid-cta { text-align: center; }
+    .mid-cta h3 {
+      font-family: var(--f-display);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* 6. Reframe Section */
+    .reframe {
+      padding: 76px 0;
+      text-align: center;
+    }
+    .reframe h2 {
+      font-family: var(--f-display);
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.12;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+    .reframe-prose {
+      max-width: 60ch;
+      margin: 0 auto;
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .reframe-prose p { margin-bottom: 18px; }
+    .reframe .pivot {
+      font-family: var(--f-display);
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--beet);
+      margin: 24px 0;
+    }
+
+    /* 7. Offer Section */
+    .offer-wrap {
+      max-width: 540px;
+      margin: 36px auto 0;
+    }
+    .tier {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--beet);
+      border-radius: 20px;
+      padding: 36px 32px 30px;
+      text-align: left;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.06);
+    }
+    .tier-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--beet);
+      color: var(--on-beet);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tier-top {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+    .mini-book {
+      width: 106px;
+      height: 138px;
+      border-radius: 3px 8px 8px 3px;
+      object-fit: cover;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18), inset 5px 0 0 rgba(0, 0, 0, 0.16);
+      transform: rotate(-3deg);
+      flex-shrink: 0;
+    }
+    .tier h3 {
+      font-family: var(--f-display);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .tier-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .tier-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tier-price {
+      font-family: var(--f-display);
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .tier-old {
+      font-size: 22px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .tier-save {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--leaf);
+      background: var(--tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tier-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .tier-list li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: #222222;
+    }
+    .tier-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--leaf);
+      font-weight: 700;
+    }
+    .tier .btn { width: 100%; }
+    .format-note {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 24px 0 28px;
+    }
+    .guarantee {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .guarantee svg { flex-shrink: 0; }
+    .guarantee h3 {
+      font-family: var(--f-display);
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .guarantee p { font-size: 15px; color: var(--muted); }
+
+    /* 8. FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .faq-grid h2 {
+      font-family: var(--f-display);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-family: var(--f-display);
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--beet);
+      font-size: 24px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "–"; }
+    details p {
+      margin-top: 10px;
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* 9. Two Paths */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 820px;
+      margin: 0 auto 32px;
+    }
+    .path-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .path-yes { border: 2px solid var(--leaf); }
+    .path-no { border: 2px solid var(--red); }
+    .path-card h3 {
+      font-family: var(--f-display);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .path-card ul { list-style: none; }
+    .path-card li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .path-yes li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--leaf);
+      font-weight: 700;
+    }
+    .path-no li::before {
+      content: "×";
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    .closing {
+      text-align: center;
+      font-family: var(--f-display);
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+    .final-cta {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .final-cta h3 {
+      font-family: var(--f-display);
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* 10. Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 56px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+    footer p { margin-bottom: 10px; line-height: 1.6; max-width: 78ch; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .testi-grid, .faq-grid, .paths-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual { min-height: 380px; margin-top: 16px; }
+      .hero-circle { width: 310px; height: 310px; }
+      .hero-clara { width: 240px; height: 330px; transform: translateX(-18px); }
+      .hero-book { width: 155px; }
+      .guarantee { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="announce">
+    Launch Deal Ending Soon → Instant PDF Access for $17 (43% Off)
+  </div>
+
+  <!-- 2. HEADER -->
+  <header>
+    <div class="wrap header-inner">
+      <a href="#top" class="brand">
+        <svg width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
+          <rect x="4" y="2" width="18" height="5" rx="2.5" fill="#A1235A"/>
+          <rect x="2" y="8" width="22" height="20" rx="6" stroke="#3D6B39" stroke-width="2.4" fill="#EEF2E6"/>
+          <path d="M5 18C8 15.5 11 20.5 14 18C17 15.5 19.5 19.5 21 18" stroke="#3D6B39" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Grandma Clara
+      </a>
+      <a href="#offer" class="btn btn-outline" style="padding: 10px 22px; font-size: 15px;">Get the E-Book — $17</a>
+    </div>
+  </header>
+
+  <!-- 3. HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Enjoy Warm Bread, Snacks &amp; Sweets in <em>10-Minute Kitchen Swaps</em></h1>
+        <p class="hero-sub">Without white flour, without refined sugar, and without feeling heavy or bloated after you eat.</p>
+
+        <div class="author-pill">
+          <img src="images/clara_portrait.jpg" alt="Grandma Clara" />
+          <span><strong>Grandma Clara</strong> · @claraskitchenswaps</span>
+        </div>
+
+        <div class="stats">
+          <div>
+            <strong>39</strong>
+            <span>Pages inside</span>
+          </div>
+          <div>
+            <strong>4.8 <span class="star-gold">★</span></strong>
+            <span>Reader rating</span>
+          </div>
+          <div>
+            <strong>Under 10</strong>
+            <span>Minutes prep</span>
+          </div>
+        </div>
+
+        <a href="#offer" class="btn btn-solid">Get instant access — $17</a>
+        <p class="micro">Instant PDF download · One-time payment · 30-day guarantee</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-circle"></div>
+        <img src="images/clara_portrait.jpg" alt="Grandma Clara in her kitchen" class="hero-clara" />
+        <img src="images/cover.jpg" alt="Grandma Clara's Guilt-Free Kitchen Ebook Cover" class="hero-book" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OUTCOMES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center-head">
+        <p class="label">THE CHANGE YOU'RE AFTER</p>
+        <h2>Here’s what can change for you:</h2>
+      </div>
+      <ul class="outcomes">
+        <li>
+          <h3>Enjoy warm bread, buns &amp; brownies without flour</h3>
+          <p>Make fluffy Cottage Cheese Cloud Bread, Potato-Avocado Buns, and 3-Minute Mug Brownies using simple grocery staples.</p>
+        </li>
+        <li>
+          <h3>Calm post-meal bloating in 10 minutes</h3>
+          <p>Use simple kitchen teas and morning sips—like Lemon-Ginger Reset and Peppermint-Fennel Tea—when your stomach feels tight or sluggish.</p>
+        </li>
+        <li>
+          <h3>Keep eating crunchy chips, burgers &amp; caramel treats</h3>
+          <p>Trade fryer grease and white sugar for Crispy Parmesan Onion Chips, No-Bun Bell Pepper Burgers, and Chewy Caramel Date Crisps.</p>
+        </li>
+        <li>
+          <h3>Stop the 3 PM energy crash</h3>
+          <p>Follow the 5 viral 2-ingredient food combos that pair protein, fiber, and healthy fats so your energy stays steady all afternoon.</p>
+        </li>
+        <li>
+          <h3>Skip complicated recipes &amp; expensive powders</h3>
+          <p>Every swap and remedy takes 10 minutes or less of hands-on prep using everyday ingredients you already know.</p>
+        </li>
+        <li>
+          <h3>Follow a plug-and-play 7-day plan</h3>
+          <p>Includes a complete 7-Day Meal &amp; Combo Schedule plus a 1-Page Printable Grocery List so you never have to guess.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. TESTIMONIALS BAND -->
+  <section class="band">
+    <div class="wrap">
+      <div class="center-head">
+        <p class="label">WHAT CHANGED FOR THEM</p>
+        <h2>Readers, in their own words.</h2>
+      </div>
+
+      <div class="testi-grid">
+        <article class="t-card">
+          <div>
+            <div class="t-stars">★★★★★</div>
+            <h3>“The cloud bread and date crisps saved my evenings.”</h3>
+            <p>“I used to crave sweets and bread every night after dinner and wake up bloated. Making the 2-ingredient cloud bread and keeping date crisps in the fridge completely changed my week.”</p>
+          </div>
+          <div class="t-author">
+            <div class="t-avatar" style="background: var(--leaf);">R</div>
+            <div class="t-meta">
+              <strong>Rachel T. | 44</strong>
+              <span>Verified Reader</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="t-card">
+          <div>
+            <div class="t-stars">★★★★★</div>
+            <h3>“No 45-minute recipes—just 5-minute fixes that work.”</h3>
+            <p>“Most cookbooks sit unused because the ingredients are impossible to find. Every single page in Clara’s guide uses normal foods. The morning lemon-ginger sip and ACV tonic stopped my afternoon slump.”</p>
+          </div>
+          <div class="t-author">
+            <div class="t-avatar" style="background: var(--beet);">M</div>
+            <div class="t-meta">
+              <strong>Mark D. | 56</strong>
+              <span>Verified Reader</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="t-card">
+          <div>
+            <div class="t-stars">★★★★★</div>
+            <h3>“The 7-day combo schedule made it effortless.”</h3>
+            <p>“Having the 1-page grocery list and the 5 daily combos printed on my fridge took all the thinking out of it. My stomach feels lighter and I’m not fighting 3 PM cravings anymore.”</p>
+          </div>
+          <div class="t-author">
+            <div class="t-avatar" style="background: var(--c3);">L</div>
+            <div class="t-meta">
+              <strong>Lisa K. | 39</strong>
+              <span>Verified Reader</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mid-cta">
+        <h3>Get instant access</h3>
+        <a href="#offer" class="btn btn-solid">Get the e-book — $17</a>
+        <p class="micro">Instant download · One-time payment · 30-day guarantee</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. REFRAME -->
+  <section class="reframe">
+    <div class="wrap">
+      <p class="label">WHY NOTHING YOU TRIED WORKED</p>
+      <h2>The advice wasn’t wrong. It just wasn’t built for real kitchens.</h2>
+      <div class="reframe-prose">
+        <p>Most nutrition plans tell you to throw out everything you love, weigh every gram on a scale, and spend an hour cooking separate meals every night.</p>
+        <p class="pivot">Real life has never worked that way.</p>
+        <p>When you want warm bread, a salty crunch, or something sweet after dinner, willpower runs out fast. What actually sticks is having <strong>10-minute kitchen swaps</strong> that taste like real comfort food—without white flour, refined sugar, or heavy seed oils weighing down your stomach.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OFFER -->
+  <section class="section" id="offer">
+    <div class="wrap">
+      <div style="max-width: 540px; margin: 0 auto;">
+        <p class="label">LAUNCH DISCOUNT — ENDING SOON</p>
+        <h2 style="font-family: var(--f-display); font-size: clamp(30px, 4vw, 44px); font-weight: 700; line-height: 1.12; margin-bottom: 10px;">One complete guide. Zero guesswork.</h2>
+        <p style="color: var(--muted);">Everything from Grandma Clara’s kitchen in one clean, phone-friendly 39-page PDF.</p>
+      </div>
+
+      <div class="offer-wrap">
+        <div class="tier">
+          <div class="tier-badge">Launch Special · 43% Off</div>
+          <div class="tier-top">
+            <img src="images/cover.jpg" alt="Grandma Clara's Guilt-Free Kitchen Cover" class="mini-book" />
+            <div>
+              <h3>Grandma Clara’s Guilt-Free Kitchen</h3>
+              <p class="tier-sub">39-page digital PDF · 33 swaps, remedies &amp; combos + 7-day plan</p>
+            </div>
+          </div>
+
+          <div class="tier-price-row">
+            <span class="tier-price">$17</span>
+            <span class="tier-old">$30</span>
+            <span class="tier-save">Save 43%</span>
+          </div>
+
+          <ul class="tier-list">
+            <li><strong>Part I:</strong> 10 Flourless Breads &amp; Savory Swaps (Cloud Bread, Potato-Avocado Buns, Onion Chips)</li>
+            <li><strong>Part II:</strong> 10 Zero-Sugar Snacks &amp; Sweet Treats (Date Crisps, 2-Ingredient Cookies, Mug Brownie)</li>
+            <li><strong>Part III:</strong> 8 Ten-Minute Kitchen Remedies &amp; Teas (Lemon-Ginger Reset, Peppermint-Fennel Tea)</li>
+            <li><strong>Part IV:</strong> The 5 Viral 7-Day Food Combos + Printable 7-Day Tracker</li>
+            <li><strong>Bonus Included:</strong> 1-Page Master Grocery List &amp; Pantry Swap Chart</li>
+            <li><strong>Key Benefits</strong> listed on every single recipe and remedy page</li>
+          </ul>
+
+          <!-- REPLACE THE HREF BELOW WITH YOUR WHOP OR GUMROAD CHECKOUT URL -->
+          <a href="https://whop.com/the-digital-product-68b8/grandma-clara-s-guilt-free-kitchen/" target="_blank" rel="noopener" class="btn btn-solid">Get instant access — $17</a>
+          <p class="micro" style="text-align: center;">Secure checkout · Instant PDF delivery · Lifetime access</p>
+        </div>
+      </div>
+
+      <p class="format-note">PDF · READ ON PHONE, TABLET OR PRINT IT</p>
+
+      <div class="guarantee">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+          <path d="M23 4L7 10.5V21.5C7 31.8 13.8 40.4 23 43C32.2 40.4 39 31.8 39 21.5V10.5L23 4Z" stroke="#3D6B39" stroke-width="2.6" fill="#EEF2E6"/>
+          <path d="M16 23L21 28L31 18" stroke="#3D6B39" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h3>30-Day Money-Back Guarantee</h3>
+          <p>Try the recipes and 7-day combos in your own kitchen. If you don’t love how simple and delicious they are, email us within 30 days for a full refund—no questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="label">QUESTIONS</p>
+        <h2>Common questions</h2>
+      </div>
+      <div>
+        <details open>
+          <summary>Is it digital or physical?</summary>
+          <p>It is an instant-download 39-page digital PDF. Right after checkout, you can read it on your phone, tablet, or computer—or print out the 7-Day Schedule and 1-Page Grocery List for your fridge.</p>
+        </details>
+        <details>
+          <summary>Do I need special ingredients or lots of cooking time?</summary>
+          <p>No. Every recipe and tea uses everyday grocery store ingredients like eggs, avocados, cottage cheese, apples, dates, lemon, and ginger—with 10 minutes or less of hands-on prep.</p>
+        </details>
+        <details>
+          <summary>I’ve tried strict diets before. Will this be any different?</summary>
+          <p>Yes—because you don’t have to give up warm bread, crispy snacks, burgers, or sweet treats. You simply swap white flour and refined sugar for lighter 2–3 ingredient alternatives.</p>
+        </details>
+        <details>
+          <summary>Is this medical advice?</summary>
+          <p>No. This is a recipe and kitchen-wellness guide for general educational use. If you have a specific medical condition, always check with your doctor or dietitian.</p>
+        </details>
+        <details>
+          <summary>What if I don’t like it?</summary>
+          <p>You are covered by a 30-day money-back guarantee. If the guide isn’t helpful for you, reach out within 30 days for a full refund.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TWO PATHS + FINAL CLOSE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center-head">
+        <p class="label">ONE MONTH FROM NOW</p>
+        <h2>There are two paths from here.</h2>
+      </div>
+
+      <div class="paths-grid">
+        <div class="path-card path-yes">
+          <h3>You use the swaps &amp; remedies</h3>
+          <ul>
+            <li>You enjoy warm flourless bread, crunchy chips, and zero-sugar treats guilt-free</li>
+            <li>You have 10-minute teas ready whenever bloating or heaviness hits</li>
+            <li>You follow a simple 7-day combo plan with zero afternoon crashes</li>
+            <li>You shop once a week with a clean 1-page grocery list</li>
+          </ul>
+        </div>
+        <div class="path-card path-no">
+          <h3>You don’t</h3>
+          <ul>
+            <li>Another month of feeling heavy and sluggish after normal meals</li>
+            <li>More 3 PM energy crashes and late-night sugar cravings</li>
+            <li>Still guessing what to cook without flour or refined sugar</li>
+            <li>Saving random reels you never actually make in the kitchen</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="closing">Both paths cost you a month. Only one of them gets you anything for it.</p>
+
+      <div class="final-cta">
+        <p class="label" style="color: var(--beet);">START TODAY FOR $17</p>
+        <h3>Get instant access to Grandma Clara’s Kitchen</h3>
+        <a href="#offer" class="btn btn-solid" style="margin-top: 12px;">Get the e-book — $17</a>
+        <p class="micro">Instant download · One-time payment · 30-day guarantee</p>
+      </div>
+
+      <div class="guarantee">
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+          <path d="M23 4L7 10.5V21.5C7 31.8 13.8 40.4 23 43C32.2 40.4 39 31.8 39 21.5V10.5L23 4Z" stroke="#3D6B39" stroke-width="2.6" fill="#EEF2E6"/>
+          <path d="M16 23L21 28L31 18" stroke="#3D6B39" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h3>Try it with zero risk.</h3>
+          <p>Download it today, cook a few swaps this week, and if it isn’t worth every penny, ask for a full refund within 30 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="#offer">Get the E-Book</a>
+        <a href="#faq">FAQ</a>
+        <a href="#top">Back to Top</a>
+      </div>
+      <p><strong>Disclaimer:</strong> Results vary from person to person. The recipes, food combinations, and natural kitchen habits in this guide are provided for general informational and culinary purposes only and are not medical advice. Always consult a qualified healthcare professional regarding any medical condition.</p>
+      <p>© 2026 Grandma Clara’s Guilt-Free Kitchen. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
